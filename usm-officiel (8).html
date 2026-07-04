@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Union Sportive Monastirienne | Site Officiel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bleu:       #003087;
+      --bleu-vif:   #0055d4;
+      --bleu-nuit:  #00112e;
+      --or:         #e8c84a;
+      --blanc:      #ffffff;
+      --gris-clair: #f4f6fb;
+      --gris-texte: #555e70;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #1a1a2e;
+      overflow-x: hidden;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 50px;
+      height: 70px;
+      background: rgba(0, 17, 46, 0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .header-logo {
+      display: flex; align-items: center; gap: 14px;
+      text-decoration: none;
+    }
+    .header-emblem {
+      width: 44px; height: 44px;
+      background: var(--bleu-vif);
+      border: 2px solid var(--or);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px; font-weight: 700; color: white;
+      letter-spacing: 0.5px;
+    }
+    .header-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px; font-weight: 600;
+      color: white; letter-spacing: 1px; line-height: 1.2;
+    }
+    .header-name span { display: block; font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 2px; text-transform: uppercase; }
+    nav { display: flex; gap: 4px; }
+    nav a {
+      color: rgba(255,255,255,0.7); text-decoration: none;
+      padding: 8px 14px; border-radius: 6px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.3px;
+      transition: all 0.2s;
+    }
+    nav a:hover { color: white; background: rgba(255,255,255,0.1); }
+    .nav-cta {
+      background: var(--or) !important;
+      color: var(--bleu-nuit) !important;
+      font-weight: 600 !important;
+      margin-left: 8px;
+    }
+    .nav-cta:hover { background: #ffd84a !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      height: 100vh; min-height: 650px;
+      background: linear-gradient(170deg, var(--bleu-nuit) 0%, #001a52 50%, var(--bleu) 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 70px 20px 0;
+      position: relative; overflow: hidden;
+    }
+
+    /* Lignes décoratives en arrière-plan */
+    .hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,0.02) 0px,
+          rgba(255,255,255,0.02) 1px,
+          transparent 1px,
+          transparent 80px
+        );
+    }
+    /* Grand cercle lumineux central */
+    .hero-glow {
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(0,85,212,0.25) 0%, transparent 70%);
+      top: 50%; left: 50%; transform: translate(-50%, -55%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,200,74,0.12);
+      border: 1px solid rgba(232,200,74,0.35);
+      color: var(--or);
+      padding: 7px 18px; border-radius: 30px;
+      font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .hero-eyebrow::before { content: "●"; font-size: 7px; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(52px, 9vw, 88px);
+      font-weight: 700;
+      letter-spacing: 6px;
+      line-height: 0.95;
+      color: white;
+      margin-bottom: 6px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--or);
+    }
+    .hero-sub {
+      font-size: 15px; color: rgba(255,255,255,0.38);
+      letter-spacing: 3px; text-transform: uppercase;
+      margin: 16px 0 40px;
+      font-family: 'Inter', sans-serif; font-weight: 300;
+    }
+
+    .hero-strip {
+      display: flex; justify-content: center;
+      gap: 0; margin-bottom: 48px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; overflow: hidden;
+    }
+    .hero-kpi {
+      padding: 18px 32px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-kpi:last-child { border-right: none; }
+    .hero-kpi .k-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 30px; font-weight: 700;
+      color: var(--or); line-height: 1;
+    }
+    .hero-kpi .k-lbl {
+      font-size: 10px; color: rgba(255,255,255,0.35);
+      letter-spacing: 1.5px; text-transform: uppercase; margin-top: 5px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--or); color: var(--bleu-nuit);
+      padding: 14px 36px; border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
+      cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block;
+    }
+    .btn-gold:hover { background: #ffd84a; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,200,74,0.35); }
+    .btn-ghost {
+      background: transparent; color: white;
+      padding: 14px 36px; border: 1.5px solid rgba(255,255,255,0.25); border-radius: 8px;
+      font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all 0.25s; text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+    /* Bande bas du hero */
+    .hero-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: center;
+      gap: 50px; padding: 14px 20px;
+      flex-wrap: wrap;
+    }
+    .hb-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,0.6);
+    }
+    .hb-item strong { color: white; font-weight: 600; }
+
+    /* ─── SECTIONS COMMUNES ─── */
+    .label {
+      font-size: 11px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--bleu-vif);
+      margin-bottom: 10px; display: block;
+    }
+    .heading {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700; line-height: 1.1;
+      color: var(--bleu-nuit);
+    }
+    .heading-white { color: white; }
+    .body-text { font-size: 15px; color: var(--gris-texte); line-height: 1.75; }
+
+    /* ─── SECTION SPORTS ─── */
+    .sports-section { background: var(--gris-clair); padding: 100px 20px; }
+    .sports-inner { max-width: 1200px; margin: 0 auto; }
+    .sports-header { text-align: center; margin-bottom: 60px; }
+    .sports-header .body-text { max-width: 500px; margin: 16px auto 0; }
+
+    .sports-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    @media (max-width: 768px) { .sports-grid { grid-template-columns: 1fr; } }
+
+    .sport-card {
+      border-radius: 16px; overflow: hidden;
+      position: relative; min-height: 580px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .sport-card::before {
+      content: "";
+      position: absolute; inset: 0;
+      transition: opacity 0.4s;
+    }
+    .sport-card.foot::before {
+      background: linear-gradient(160deg, #001a52 0%, #0040a0 40%, rgba(0,40,100,0.6) 100%);
+    }
+    .sport-card.basket::before {
+      background: linear-gradient(160deg, #2a0a00 0%, #7a2e00 40%, rgba(120,50,0,0.6) 100%);
+    }
+    .sport-card-bg {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-start; justify-content: flex-end;
+      padding: 30px; opacity: 0.12;
+      font-size: 180px; line-height: 1;
+    }
+    .sport-card-body {
+      position: relative; z-index: 2;
+      padding: 40px;
+    }
+    .sport-label {
+      display: inline-block;
+      padding: 5px 14px; border-radius: 20px;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .foot .sport-label { background: rgba(232,200,74,0.18); color: var(--or); border: 1px solid rgba(232,200,74,0.35); }
+    .basket .sport-label { background: rgba(255,140,60,0.18); color: #ffaa60; border: 1px solid rgba(255,140,60,0.35); }
+
+    .sport-card h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 38px; font-weight: 700;
+      color: white; margin-bottom: 14px; line-height: 1.05;
+    }
+    .sport-card p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 28px; }
+
+    .trophies { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .trophy-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 13px 16px; border-radius: 10px;
+    }
+    .trophy-row .tr-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .trophy-row .tr-title { font-size: 14px; font-weight: 600; color: white; line-height: 1.2; }
+    .trophy-row .tr-year { font-size: 12px; color: rgba(255,255,255,0.35); margin-top: 3px; }
+
+    .btn-card {
+      display: inline-block; padding: 12px 26px;
+      border-radius: 8px; font-size: 13px; font-weight: 700;
+      text-decoration: none; transition: all 0.2s; letter-spacing: 0.3px;
+    }
+    .foot .btn-card { background: var(--or); color: var(--bleu-nuit); }
+    .foot .btn-card:hover { background: #ffd84a; }
+    .basket .btn-card { background: #ff8c42; color: white; }
+    .basket .btn-card:hover { background: #ff9e5a; }
+
+    /* ─── TIMELINE HISTOIRE ─── */
+    .histoire-section { background: var(--bleu-nuit); padding: 100px 20px; }
+    .histoire-inner { max-width: 1100px; margin: 0 auto; }
+    .histoire-header { text-align: center; margin-bottom: 70px; }
+    .histoire-header .label { color: var(--or); }
+
+    .timeline { position: relative; }
+    .timeline::before {
+      content: "";
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 2px; background: rgba(255,255,255,0.08);
+      transform: translateX(-50%);
+    }
+    @media (max-width: 768px) {
+      .timeline::before { left: 24px; }
+    }
+
+    .tl-item {
+      display: flex; gap: 50px;
+      margin-bottom: 55px; align-items: flex-start;
+    }
+    .tl-item:nth-child(even) { flex-direction: row-reverse; }
+    @media (max-width: 768px) {
+      .tl-item, .tl-item:nth-child(even) {
+        flex-direction: row; gap: 24px; padding-left: 10px;
+      }
+    }
+
+    .tl-side { flex: 1; }
+    .tl-item:nth-child(odd) .tl-side { text-align: right; }
+    .tl-item:nth-child(even) .tl-side { text-align: left; }
+    @media (max-width: 768px) {
+      .tl-item:nth-child(odd) .tl-side { display: none; }
+    }
+
+    .tl-center {
+      width: 60px; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .tl-dot {
+      width: 48px; height: 48px;
+      background: var(--bleu-vif); border: 3px solid var(--or);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+      box-shadow: 0 0 0 6px rgba(0,85,212,0.15);
+    }
+
+    .tl-content {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 22px 24px;
+    }
+    .tl-year {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: var(--or); letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .tl-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px; font-weight: 600;
+      color: white; margin-bottom: 8px;
+    }
+    .tl-body { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+
+    /* ─── STADE ─── */
+    .stade-section { background: #f8f9fd; padding: 100px 20px; }
+    .stade-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 70px; align-items: center;
+    }
+    @media (max-width: 768px) { .stade-inner { grid-template-columns: 1fr; } }
+
+    .stade-visual {
+      border-radius: 18px; overflow: hidden;
+      background: linear-gradient(135deg, var(--bleu-nuit) 0%, var(--bleu) 100%);
+      aspect-ratio: 4/3;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,48,135,0.25);
+    }
+    .stade-visual-icon { font-size: 100px; opacity: 0.25; }
+    .stade-visual-overlay {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px;
+    }
+    .stade-visual-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px; font-weight: 700;
+      color: white; text-align: center;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      padding: 0 20px;
+    }
+    .stade-visual-cap {
+      background: var(--or); color: var(--bleu-nuit);
+      padding: 6px 18px; border-radius: 20px;
+      font-size: 13px; font-weight: 700;
+    }
+
+    .stade-info .label { color: var(--bleu-vif); }
+    .stade-info .heading { margin-bottom: 16px; }
+    .stade-info .body-text { margin-bottom: 28px; }
+
+    .stade-specs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-bottom: 32px;
+    }
+    .spec-item {
+      background: white; border: 1px solid #e8edf5;
+      border-radius: 10px; padding: 16px;
+    }
+    .spec-item .s-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px; font-weight: 700; color: var(--bleu); line-height: 1;
+    }
+    .spec-item .s-lbl { font-size: 12px; color: var(--gris-texte); margin-top: 4px; }
+
+    .btn-blue {
+      display: inline-block; padding: 13px 30px;
+      background: var(--bleu); color: white;
+      border-radius: 8px; font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-blue:hover { background: var(--bleu-vif); transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--bleu-nuit);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 60px 20px 30px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: flex-start; flex-wrap: wrap; gap: 40px;
+      margin-bottom: 50px;
+    }
+    .footer-brand .fb-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px; font-weight: 700; color: white; margin-bottom: 4px;
+    }
+    .footer-brand .fb-ar {
+      font-size: 15px; color: rgba(255,255,255,0.35); margin-bottom: 12px;
+    }
+    .footer-brand .fb-tag {
+      font-size: 12px; color: var(--or); letter-spacing: 2px; font-weight: 600;
+    }
+    .footer-links h4 {
+      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 16px;
+    }
+    .footer-links a {
+      display: block; color: rgba(255,255,255,0.6);
+      text-decoration: none; font-size: 14px;
+      margin-bottom: 10px; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: white; }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.25); }
+  </style>
+</head>
+<body>
+
+  <!-- DEV BANNER -->
+  <div style="background: linear-gradient(90deg, #00112e, #003087, #00112e); color:white; text-align:center; padding:12px 20px; font-size:15px; letter-spacing:3px; font-family:'Oswald',sans-serif; border-bottom:3px solid #e8c84a;">
+    ⚡ <span style="color:rgba(255,255,255,0.5); font-weight:400;">DEVELOPED BY</span> &nbsp;<span style="color:#e8c84a; font-weight:700; font-size:18px; text-shadow:0 0 20px rgba(232,200,74,0.6);">EDRISS B.H.Y</span> &nbsp;⚡
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#accueil" class="header-logo">
+      <div class="header-emblem">USM</div>
+      <div class="header-name">
+        Union Sportive
+        <span>Monastirienne</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#sports">Sports</a>
+      <a href="#histoire">Histoire</a>
+      <a href="#stade">Stade</a>
+      <a href="https://usmonastir.tn" target="_blank" class="nav-cta">Site officiel →</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="accueil" class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Ligue Professionnelle 1 · Saison 2025–2026</div>
+      <h1>US <em>MONASTIR</em></h1>
+      <p class="hero-sub">الاتحاد الرياضي المنستيري · Fondé le 17 mars 1923</p>
+
+      <div class="hero-strip">
+        <div class="hero-kpi"><div class="k-val">1923</div><div class="k-lbl">Fondation</div></div>
+        <div class="hero-kpi"><div class="k-val">20 000</div><div class="k-lbl">Places · Stade</div></div>
+        <div class="hero-kpi"><div class="k-val">18+</div><div class="k-lbl">Titres majeurs</div></div>
+        <div class="hero-kpi"><div class="k-val">LP1</div><div class="k-lbl">Championnat</div></div>
+      </div>
+
+      <div class="hero-btns">
+        <a class="btn-gold" href="#sports">Découvrir le club</a>
+        <a class="btn-ghost" href="#histoire">Notre histoire</a>
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hb-item">📍 <strong>Monastir</strong>, Tunisie</div>
+      <div class="hb-item">🏟️ Stade <strong>Mustapha Ben Jannet</strong></div>
+      <div class="hb-item">🎨 Couleurs <strong>Bleu & Blanc</strong></div>
+      <div class="hb-item">#<strong>OneHeartOneTeam</strong></div>
+    </div>
+  </section>
+
+  <!-- SPORTS -->
+  <section id="sports" class="sports-section">
+    <div class="sports-inner">
+      <div class="sports-header">
+        <span class="label">Sections sportives</span>
+        <h2 class="heading">Football · Basketball</h2>
+        <p class="body-text">L'USM est un club omnisports. Deux sections d'élite représentent fièrement les couleurs bleu et blanc de la ville de Monastir.</p>
+      </div>
+
+      <div class="sports-grid">
+
+        <!-- FOOTBALL -->
+        <div class="sport-card foot">
+          <div class="sport-card-bg">⚽</div>
+          <div class="sport-card-body">
+            <div class="sport-label">⚽ Football</div>
+            <h2>Section<br>Football</h2>
+            <p>L'équipe première dispute la Ligue Professionnelle 1. Première qualification africaine en 2020-21 (CAF Confederation Cup) puis en CAF Champions League en 2022 et 2024.</p>
+            <div class="trophies">
+              <div class="trophy-row">
+                <span class="tr-icon">🏆</span>
+                <div>
+                  <div class="tr-title">Coupe de Tunisie (Habib Bourguiba Cup)</div>
+                  <div class="tr-year">Vainqueur 2019–2020 · Victoire 2-0 contre l'Espérance ST</div>
+                </div>
+              </div>
+              <div class="trophy-row">
+                <span class="tr-icon">🥇</span>
+                <div>
+                  <div class="tr-title">Super Coupe de Tunisie</div>
+                  <div class="tr-year">Vainqueur 2020</div>
+                </div>
+              </div>
+              <div class="trophy-row">
+                <span class="tr-icon">🌍</span>
+                <div>
+                  <div class="tr-title">CAF Champions League</div>
+                  <div class="tr-year">Participation 2022–23 · 2024–25 · 2025–26</div>
+                </div>
+              </div>
+              <div class="trophy-row">
+                <span class="tr-icon">🌍</span>
+                <div>
+                  <div class="tr-title">CAF Confederation Cup</div>
+                  <div class="tr-year">Première participation africaine — 2020–21</div>
+                </div>
+              </div>
+            </div>
+            <a class="btn-card" href="https://usmonastir.tn" target="_blank">Site officiel →</a>
+          </div>
+        </div>
+
+        <!-- BASKETBALL -->
+        <div class="sport-card basket">
+          <div class="sport-card-bg">🏀</div>
+          <div class="sport-card-body">
+            <div class="sport-label">🏀 Basketball</div>
+            <h2>Section<br>Basketball</h2>
+            <p>L'une des sections les plus titrées du basketball tunisien : 10 championnats, 6 Coupes, et championne d'Afrique (BAL 2022). Joue ses matchs à domicile à la Salle Omnisports Mohamed-Mzali.</p>
+            <div class="trophies">
+              <div class="trophy-row">
+                <span class="tr-icon">🏆</span>
+                <div>
+                  <div class="tr-title">Championnat de Tunisie — 10 titres 🔥</div>
+                  <div class="tr-year">1998 · 2000 · 2005 · 2019 · 2020 · 2021 · 2022 · 2023 · 2024 · 2026</div>
+                </div>
+              </div>
+              <div class="trophy-row">
+                <span class="tr-icon">🏅</span>
+                <div>
+                  <div class="tr-title">Coupe de Tunisie — 6 titres</div>
+                  <div class="tr-year">2000 · 2005 · 2021 · 2022 · 2023 · 2025</div>
+                </div>
+              </div>
+              <div class="trophy-row">
+                <span class="tr-icon">🌍</span>
+                <div>
+                  <div class="tr-title">Basketball Africa League (BAL) — Champion 2022</div>
+                  <div class="tr-year">1ère et unique équipe tunisienne à remporter la BAL</div>
+                </div>
+              </div>
+              <div class="trophy-row">
+                <span class="tr-icon">🥇</span>
+                <div>
+                  <div class="tr-title">Super Coupe de Tunisie</div>
+                  <div class="tr-year">Vainqueur 2024</div>
+                </div>
+              </div>
+            </div>
+            <a class="btn-card" href="#" target="_blank">En savoir plus →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTOIRE / TIMELINE -->
+  <section id="histoire" class="histoire-section">
+    <div class="histoire-inner">
+      <div class="histoire-header">
+        <span class="label" style="color:var(--or);">Plus de 100 ans d'histoire</span>
+        <h2 class="heading heading-white">Les grandes dates</h2>
+      </div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-side"></div>
+          <div class="tl-center"><div class="tl-dot">🏛️</div></div>
+          <div class="tl-content">
+            <div class="tl-year">17 mars 1923</div>
+            <div class="tl-title">Fondation — Ruspina Sports</div>
+            <div class="tl-body">Le club est fondé sous le nom de Ruspina Sports avec un capital de 5 395 francs tunisiens. Mustapha Ben Jannet, nationaliste et footballeur, rassemble les joueurs de Monastir autour d'une seule équipe.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-content">
+            <div class="tl-year">13 juin 1942</div>
+            <div class="tl-title">Naissance officielle de l'USM</div>
+            <div class="tl-body">Publication du décret officiel au Journal Officiel de Tunisie. Le club prend son nom définitif : Union Sportive Monastirienne. Le choix du terme "Union" traduit la volonté d'unifier toutes les équipes de la ville.</div>
+          </div>
+          <div class="tl-center"><div class="tl-dot">📜</div></div>
+          <div class="tl-side"></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-side"></div>
+          <div class="tl-center"><div class="tl-dot">🏟️</div></div>
+          <div class="tl-content">
+            <div class="tl-year">1958</div>
+            <div class="tl-title">Inauguration du Stade</div>
+            <div class="tl-body">Inauguration du Stade Mustapha Ben Jannet, conçu par l'architecte Olivier-Clément Cacoub. Initialement 3 000 places, il sera élargi à 20 000 places pour la CAN 2004, avec vue sur la mer Méditerranée.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-content">
+            <div class="tl-year">Années 1980</div>
+            <div class="tl-title">L'USM devient semi-professionnelle</div>
+            <div class="tl-body">Tournant majeur pour le club qui se maintient 14 saisons consécutives en division nationale, un record dans l'histoire du club à cette époque.</div>
+          </div>
+          <div class="tl-center"><div class="tl-dot">📈</div></div>
+          <div class="tl-side"></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-side"></div>
+          <div class="tl-center"><div class="tl-dot">🌍</div></div>
+          <div class="tl-content">
+            <div class="tl-year">2020 – Aujourd'hui</div>
+            <div class="tl-title">⚽ L'USM Football sur la scène africaine</div>
+            <div class="tl-body">Après la Coupe, l'USM enchaîne les participations africaines : CAF Confederation Cup 2020-21, CAF Champions League 2022-23, 2024-25 et 2025-26. Le club s'installe durablement parmi l'élite tunisienne et africaine.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-content">
+            <div class="tl-year">Avril 2026</div>
+            <div class="tl-title">🏀 10ème titre de Champion de Tunisie</div>
+            <div class="tl-body">La section basketball décroche son 10ème titre national en battant la Jeunesse Sportive Kairouanaise en finale (78-76 au Game 3 à Kairouan). Un sacre historique qui confirme la domination totale de l'USM sur le basketball tunisien.</div>
+          </div>
+          <div class="tl-center"><div class="tl-dot">🥇</div></div>
+          <div class="tl-side"></div>
+        </div>
+            <div class="tl-body">L'USM remporte la Coupe Habib Bourguiba pour la première fois de son histoire en battant l'Espérance Sportive de Tunis 2-0 en finale. Un moment historique pour tout le peuple monastirien.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-side"></div>
+          <div class="tl-center"><div class="tl-dot">🏀</div></div>
+          <div class="tl-content">
+            <div class="tl-year">1998 · 2000 · 2005</div>
+            <div class="tl-title">🏀 Les premiers titres Basketball</div>
+            <div class="tl-body">La section basketball remporte ses trois premiers championnats de Tunisie. En 2000, premier doublé historique : championnat ET coupe de Tunisie la même saison, une première dans l'histoire du club.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-content">
+            <div class="tl-year">5 décembre 2012</div>
+            <div class="tl-title">🌍 Champion du Maghreb — Basketball</div>
+            <div class="tl-body">L'USM remporte le Championnat Maghrébin des clubs en battant en finale l'Étoile Sportive de Radès (58-56), dans une finale 100% tunisienne. Neji Jaziri est élu meilleur arrière du tournoi.</div>
+          </div>
+          <div class="tl-center"><div class="tl-dot">🌍</div></div>
+          <div class="tl-side"></div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-side"></div>
+          <div class="tl-center"><div class="tl-dot">🔥</div></div>
+          <div class="tl-content">
+            <div class="tl-year">2019 → 2026</div>
+            <div class="tl-title">🏀 Domination totale — 7 titres consécutifs</div>
+            <div class="tl-body">L'USM remporte 7 championnats de Tunisie consécutifs (2019, 2020, 2021, 2022, 2023, 2024, 2026) et s'impose comme la meilleure équipe de basketball du pays sur la décennie.</div>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-content">
+            <div class="tl-year">28 mai 2022</div>
+            <div class="tl-title">🌍 Champion d'Afrique BAL 2022</div>
+            <div class="tl-body">L'USM remporte la Basketball Africa League face au club angolais Petro Atletico, devenant la première et unique équipe tunisienne à remporter ce titre continental organisé par la NBA. En demi-finale, ils avaient éliminé le tenant du titre, le Zamalek (88-81).</div>
+          </div>
+          <div class="tl-center"><div class="tl-dot">🏆</div></div>
+          <div class="tl-side"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STADE -->
+  <section id="stade" class="stade-section">
+    <div style="max-width:1200px; margin:0 auto; padding:0 20px 60px;">
+      <span class="label" style="display:block; text-align:center;">Nos infrastructures</span>
+      <h2 class="heading" style="text-align:center; margin-bottom:8px;">Nos Enceintes Sportives</h2>
+      <p class="body-text" style="text-align:center; margin-bottom:60px;">Deux salles emblématiques au cœur de la ville de Monastir</p>
+    </div>
+
+    <!-- STADE FOOTBALL -->
+    <div class="stade-inner" style="margin-bottom:80px;">
+      <div class="stade-visual">
+        <div class="stade-visual-icon">🏟️</div>
+        <div class="stade-visual-overlay">
+          <div class="stade-visual-name">Stade Olympique<br>Mustapha Ben Jannet</div>
+          <div class="stade-visual-cap">⚽ Football</div>
+        </div>
+      </div>
+      <div class="stade-info">
+        <span class="label">⚽ Stade de Football · Depuis 1958</span>
+        <h2 class="heading">Stade Mustapha Ben Jannet</h2>
+        <p class="body-text">Inauguré en 1958 et conçu par l'architecte Olivier-Clément Cacoub — qui réalisa également le Mausolée de Bourguiba et le Palais des Festivals de Cannes — le stade offre une vue imprenable sur la mer Méditerranée. Il fait partie d'un complexe sportif de 11 hectares.</p>
+        <div class="stade-specs">
+          <div class="spec-item"><div class="s-val">20 000</div><div class="s-lbl">Places officielles</div></div>
+          <div class="spec-item"><div class="s-val">1958</div><div class="s-lbl">Année de construction</div></div>
+        </div>
+        <a class="btn-blue" href="https://www.google.com/maps/search/Stade+Mustapha+Ben+Jannet+Monastir" target="_blank">📍 Voir sur Google Maps</a>
+      </div>
+    </div>
+
+    <!-- SÉPARATEUR -->
+    <div style="max-width:1200px; margin:0 auto 80px; padding:0 20px;">
+      <div style="height:1px; background:linear-gradient(90deg, transparent, #d0d8ea, transparent);"></div>
+    </div>
+
+    <!-- SALLE BASKET -->
+    <div class="stade-inner">
+      <div class="stade-info">
+        <span class="label">🏀 Salle de Basketball · Depuis 2006</span>
+        <h2 class="heading">Salle Omnisports Mohamed-Mzali</h2>
+        <p class="body-text">Inaugurée le 26 avril 2006, la salle Mohamed-Mzali est le temple du basketball monastirien. Elle accueille tous les matchs à domicile de la section basketball de l'USM, l'une des plus titrées du pays avec 10 championnats nationaux et la BAL 2022.</p>
+        <div class="stade-specs">
+          <div class="spec-item"><div class="s-val">4 075</div><div class="s-lbl">Places assises</div></div>
+          <div class="spec-item"><div class="s-val">2006</div><div class="s-lbl">Année d'inauguration</div></div>
+          <div class="spec-item"><div class="s-val">BAL</div><div class="s-lbl">Compétitions africaines</div></div>
+          <div class="spec-item"><div class="s-val">Pro A</div><div class="s-lbl">Championnat national</div></div>
+        </div>
+        <a class="btn-blue" href="https://www.google.com/maps/search/Salle+Mohamed+Mzali+Monastir" target="_blank">📍 Voir sur Google Maps</a>
+      </div>
+      <div class="stade-visual" style="background:linear-gradient(135deg,#2a0a00,#7a2e00);">
+        <div class="stade-visual-icon">🏀</div>
+        <div class="stade-visual-overlay">
+          <div class="stade-visual-name">Salle Omnisports<br>Mohamed-Mzali</div>
+          <div class="stade-visual-cap" style="background:#ff8c42;">🏀 Basketball</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="fb-name">US MONASTIR</div>
+        <div class="fb-ar">الاتحاد الرياضي المنستيري</div>
+        <div class="fb-tag">#OneHeartOneTeam</div>
+      </div>
+      <div class="footer-links">
+        <h4>Club</h4>
+        <a href="#sports">Football</a>
+        <a href="#sports">Basketball</a>
+        <a href="#histoire">Histoire</a>
+        <a href="#stade">Stade</a>
+      </div>
+      <div class="footer-links">
+        <h4>Liens utiles</h4>
+        <a href="https://usmonastir.tn" target="_blank">Site officiel</a>
+        <a href="https://www.transfermarkt.fr/us-monastir" target="_blank">Transfermarkt</a>
+        <a href="https://www.google.com/maps/search/Stade+Mustapha+Ben+Jannet+Monastir" target="_blank">Google Maps</a>
+      </div>
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <a href="#">5000 Monastir, Tunisie</a>
+        <a href="mailto:contact@usmonastir.co">contact@usmonastir.co</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Union Sportive Monastirienne · Fondée le 17 mars 1923 · Monastir, Tunisie</p>
+      <p>Site réalisé par Edriss</p>
+    </div>
+  </footer>
+
+</body>
+</html>
